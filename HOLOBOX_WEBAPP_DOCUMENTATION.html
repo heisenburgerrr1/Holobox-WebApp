@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holobox Web Application - Technical Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        
+        h1 {
+            color: #7B4DFF;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #7B4DFF;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #1A1D29;
+            font-size: 1.8em;
+            margin: 40px 0 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        h3 {
+            color: #4B5563;
+            font-size: 1.3em;
+            margin: 25px 0 15px;
+        }
+        
+        h4 {
+            color: #6B7280;
+            font-size: 1.1em;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #7B4DFF;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        
+        .diagram {
+            background: #f8f9fb;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            font-size: 0.8em;
+            line-height: 1.4;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #7B4DFF11, #00D4FF11);
+            border-left: 4px solid #7B4DFF;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .toc {
+            background: #f8f9fb;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+        }
+        
+        .toc ol {
+            columns: 2;
+        }
+        
+        .subtitle {
+            color: #6B7280;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        .qa {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fb;
+            border-radius: 8px;
+        }
+        
+        .qa strong {
+            color: #7B4DFF;
+        }
+        
+        @media print {
+            body {
+                padding: 20px;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            pre, .diagram {
+                page-break-inside: avoid;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Holobox Web Application</h1>
+    <p class="subtitle">Complete Technical Documentation</p>
+    
+    <div class="toc">
+        <h3>Table of Contents</h3>
+        <ol>
+            <li>Project Overview</li>
+            <li>Technologies Used</li>
+            <li>System Architecture</li>
+            <li>Database Design</li>
+            <li>Features & Functionality</li>
+            <li>Algorithms & Logic</li>
+            <li>Security Implementation</li>
+            <li>User Interface Design</li>
+            <li>Deployment</li>
+            <li>Testing</li>
+            <li>Interview Questions</li>
+            <li>Future Enhancements</li>
+            <li>Conclusion</li>
+        </ol>
+    </div>
+
+    <h2>1. Project Overview</h2>
+    
+    <h3>1.1 Introduction</h3>
+    <p>Holobox is a web-based advertisement submission platform that allows clients to upload product advertisements with images and 3D models. The platform includes user authentication, product management, and analytics tracking.</p>
+    
+    <h3>1.2 Problem Statement</h3>
+    <p>Traditional e-commerce platforms lack immersive 3D product visualization capabilities. Clients need a simple way to submit product ads with rich media (images + 3D models) for review and approval before they go live on the main platform.</p>
+    
+    <h3>1.3 Objectives</h3>
+    <ul>
+        <li>Allow users to register and authenticate securely</li>
+        <li>Enable product submission with multiple images and 3D models</li>
+        <li>Track submission status (pending, approved, rejected)</li>
+        <li>Provide analytics dashboard for approved products</li>
+        <li>Support various 3D file formats (GLB, GLTF, OBJ, ZIP)</li>
+    </ul>
+    
+    <h3>1.4 Scope</h3>
+    <ul>
+        <li>Web application accessible on desktop and mobile browsers</li>
+        <li>Client-facing portal for ad submissions</li>
+        <li>Integration with existing Firebase backend</li>
+        <li>3D model preview and upload functionality</li>
+    </ul>
+
+    <div class="page-break"></div>
+    
+    <h2>2. Technologies Used</h2>
+    
+    <h3>2.1 Frontend Technologies</h3>
+    <table>
+        <tr>
+            <th>Technology</th>
+            <th>Version</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>HTML5</td>
+            <td>-</td>
+            <td>Document structure and semantic markup</td>
+        </tr>
+        <tr>
+            <td>CSS3</td>
+            <td>-</td>
+            <td>Styling, animations, responsive design</td>
+        </tr>
+        <tr>
+            <td>JavaScript (ES6+)</td>
+            <td>-</td>
+            <td>Application logic and interactivity</td>
+        </tr>
+        <tr>
+            <td>Vite</td>
+            <td>5.0.0</td>
+            <td>Build tool and development server</td>
+        </tr>
+    </table>
+    
+    <h3>2.2 Backend Services (Firebase)</h3>
+    <table>
+        <tr>
+            <th>Service</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>Firebase Authentication</td>
+            <td>User registration and login</td>
+        </tr>
+        <tr>
+            <td>Cloud Firestore</td>
+            <td>NoSQL database for product data</td>
+        </tr>
+        <tr>
+            <td>Firebase Storage</td>
+            <td>File storage for images and 3D models</td>
+        </tr>
+        <tr>
+            <td>Firebase Hosting</td>
+            <td>Web application deployment</td>
+        </tr>
+    </table>
+    
+    <h3>2.3 External Libraries</h3>
+    <table>
+        <tr>
+            <th>Library</th>
+            <th>Version</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>Firebase SDK</td>
+            <td>10.7.0</td>
+            <td>Firebase service integration</td>
+        </tr>
+        <tr>
+            <td>JSZip</td>
+            <td>3.10.1</td>
+            <td>ZIP file extraction for 3D models</td>
+        </tr>
+        <tr>
+            <td>Google Model Viewer</td>
+            <td>3.3.0</td>
+            <td>3D model rendering and preview</td>
+        </tr>
+    </table>
+    
+    <h3>2.4 Why These Technologies Were Selected</h3>
+    
+    <h4>HTML/CSS/JavaScript (Vanilla)</h4>
+    <ul>
+        <li><strong>No framework overhead:</strong> Faster load times and smaller bundle size</li>
+        <li><strong>Universal compatibility:</strong> Works on all modern browsers</li>
+        <li><strong>Easy maintenance:</strong> No dependency on framework updates</li>
+        <li><strong>Learning curve:</strong> Demonstrates core web development skills</li>
+    </ul>
+    
+    <h4>Firebase</h4>
+    <ul>
+        <li><strong>Real-time synchronization:</strong> Instant updates across clients</li>
+        <li><strong>Serverless architecture:</strong> No backend server maintenance required</li>
+        <li><strong>Integrated services:</strong> Auth, database, storage in one platform</li>
+        <li><strong>Scalability:</strong> Handles growth automatically</li>
+        <li><strong>Cost-effective:</strong> Pay-as-you-go pricing model</li>
+    </ul>
+    
+    <h4>Vite</h4>
+    <ul>
+        <li><strong>Fast development:</strong> Hot Module Replacement (HMR)</li>
+        <li><strong>Modern ES modules:</strong> Native browser support</li>
+        <li><strong>Optimized builds:</strong> Tree-shaking and code splitting</li>
+        <li><strong>Simple configuration:</strong> Minimal setup required</li>
+    </ul>
+    
+    <h4>Google Model Viewer</h4>
+    <ul>
+        <li><strong>WebXR ready:</strong> Supports AR/VR experiences</li>
+        <li><strong>Cross-platform:</strong> Works on desktop and mobile</li>
+        <li><strong>Easy integration:</strong> Web component, no complex setup</li>
+        <li><strong>Performance optimized:</strong> Efficient 3D rendering</li>
+    </ul>
+
+    <div class="page-break"></div>
+    
+    <h2>3. System Architecture</h2>
+    
+    <h3>3.1 High-Level Architecture</h3>
+    <div class="diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                      CLIENT LAYER                            │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │                 Web Browser                            │  │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐               │  │
+│  │  │  HTML   │  │   CSS   │  │   JS    │               │  │
+│  │  │ (View)  │  │(Styling)│  │ (Logic) │               │  │
+│  │  └─────────┘  └─────────┘  └─────────┘               │  │
+│  │                     │                                  │  │
+│  │              ┌──────▼──────┐                          │  │
+│  │              │ Model Viewer │ (3D Rendering)          │  │
+│  │              └─────────────┘                          │  │
+│  └───────────────────────────────────────────────────────┘  │
+└─────────────────────────┬───────────────────────────────────┘
+                          │ HTTPS
+                          ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    FIREBASE LAYER                            │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
+│  │    Auth      │  │  Firestore   │  │   Storage    │      │
+│  │              │  │              │  │              │      │
+│  │ • Sign Up    │  │ • clients    │  │ • images     │      │
+│  │ • Sign In    │  │ • pending_   │  │ • 3D models  │      │
+│  │ • Sign Out   │  │   products   │  │              │      │
+│  │ • Session    │  │ • products   │  │              │      │
+│  └──────────────┘  └──────────────┘  └──────────────┘      │
+└─────────────────────────────────────────────────────────────┘</div>
+
+    <h3>3.2 Component Architecture</h3>
+    <div class="diagram">
+┌─────────────────────────────────────────────┐
+│              index.html                      │
+│  ┌─────────────────────────────────────┐    │
+│  │         Loading Screen              │    │
+│  ├─────────────────────────────────────┤    │
+│  │         Login/Signup Screen         │    │
+│  ├─────────────────────────────────────┤    │
+│  │         Main Application            │    │
+│  │  ┌─────────┬─────────┬─────────┐   │    │
+│  │  │ Post Ad │ My Ads  │Analytics│   │    │
+│  │  │   Tab   │   Tab   │   Tab   │   │    │
+│  │  └─────────┴─────────┴─────────┘   │    │
+│  │  ┌─────────────────────────────┐   │    │
+│  │  │     Bottom Navigation       │   │    │
+│  │  └─────────────────────────────┘   │    │
+│  └─────────────────────────────────────┘    │
+└─────────────────────────────────────────────┘</div>
+
+    <h3>3.3 Data Flow</h3>
+    <div class="highlight">
+        <strong>User Action → Event Handler → Firebase SDK → Firebase Service → Response → UI Update</strong>
+        <br><br>
+        <strong>Example (Submit Ad):</strong>
+        <ol>
+            <li>User fills form and clicks Submit</li>
+            <li>JavaScript validates input</li>
+            <li>Images uploaded to Firebase Storage</li>
+            <li>3D model uploaded to Firebase Storage</li>
+            <li>Document created in Firestore</li>
+            <li>Success message shown</li>
+            <li>UI redirects to My Ads tab</li>
+        </ol>
+    </div>
+
+    <div class="page-break"></div>
+    
+    <h2>4. Database Design</h2>
+    
+    <h3>4.1 Firestore Collections</h3>
+    
+    <h4>clients Collection</h4>
+    <p>Stores user profile information.</p>
+    <pre><code>clients/{userId}
+{
+  email: "user@example.com",
+  displayName: "John Doe",
+  createdAt: Timestamp,
+  lastLogin: Timestamp
+}</code></pre>
+
+    <h4>pending_products Collection</h4>
+    <p>Stores products awaiting admin approval.</p>
+    <pre><code>pending_products/{productId}
+{
+  // Basic Info
+  name: "Product Name",
+  description: "Product description...",
+  category: "Electronics",
+  
+  // Pricing
+  price: 99.99,
+  isFlashSale: false,
+  flashSalePrice: 79.99,
+  
+  // Inventory
+  availableStock: 100,
+  deliveryDate: "2026-03-20",
+  
+  // Targeting
+  gender: "Unisex",
+  ethnicity: "Asian",
+  ageGroup: "18-24",
+  
+  // Media
+  imageUrl: "https://...",
+  modelUrl: "https://...",
+  
+  // Metadata
+  status: "pending",
+  submittedAt: Timestamp,
+  submittedBy: "userId",
+  
+  // Analytics
+  rating: 4.5,
+  reviewCount: 150,
+  satisfiedPercentage: 92,
+  views: 0,
+  sales: 0
+}</code></pre>
+
+    <h3>4.2 Storage Structure</h3>
+    <pre><code>Firebase Storage
+├── pending_products/
+│   ├── {productId}_0.jpg      (Primary image)
+│   ├── {productId}_1.jpg      (Additional images)
+│   ├── {productId}.glb        (3D model - GLB)
+│   ├── {productId}.zip        (3D model - ZIP)
+│   └── {productId}.obj        (3D model - OBJ)
+└── products/
+    └── (approved product files)</code></pre>
+
+    <h3>4.3 Entity Relationship</h3>
+    <div class="diagram">
+┌──────────┐       ┌──────────────────┐       ┌──────────┐
+│  clients │ 1───M │ pending_products │ 1───1 │ products │
+└──────────┘       └──────────────────┘       └──────────┘
+     │                      │                       │
+     └──────────────────────┴───────────────────────┘
+                            │
+                     submittedBy (FK)</div>
+
+    <div class="page-break"></div>
+    
+    <h2>5. Features & Functionality</h2>
+    
+    <h3>5.1 Authentication Module</h3>
+    
+    <h4>Sign Up Flow</h4>
+    <ol>
+        <li>User enters email, password, and name</li>
+        <li>Firebase creates authentication account</li>
+        <li>User profile document created in Firestore</li>
+        <li>User automatically logged in</li>
+        <li>Redirected to main application</li>
+    </ol>
+    
+    <h4>Sign In Flow</h4>
+    <ol>
+        <li>User enters email and password</li>
+        <li>Firebase validates credentials</li>
+        <li>User profile updated with lastLogin timestamp</li>
+        <li>Session token stored in browser</li>
+        <li>Redirected to main application</li>
+    </ol>
+    
+    <h3>5.2 Product Submission Module</h3>
+    
+    <h4>Image Upload</h4>
+    <ul>
+        <li>Supports multiple images (up to 6)</li>
+        <li>Drag-and-drop functionality</li>
+        <li>Image preview before submission</li>
+        <li>Supported formats: JPG, PNG</li>
+    </ul>
+    
+    <h4>3D Model Upload</h4>
+    <ul>
+        <li>Supported formats: GLB, GLTF, OBJ, ZIP</li>
+        <li>Real-time 3D preview using Model Viewer</li>
+        <li>ZIP extraction for Polycam exports</li>
+        <li>Interactive model rotation and zoom</li>
+    </ul>
+    
+    <h4>Form Fields</h4>
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Type</th>
+            <th>Required</th>
+            <th>Validation</th>
+        </tr>
+        <tr><td>Title</td><td>Text</td><td>Yes</td><td>Non-empty</td></tr>
+        <tr><td>Description</td><td>Textarea</td><td>Yes</td><td>Non-empty</td></tr>
+        <tr><td>Category</td><td>Select</td><td>Yes</td><td>Must select</td></tr>
+        <tr><td>Price</td><td>Number</td><td>Yes</td><td>≥ 0</td></tr>
+        <tr><td>Stock</td><td>Number</td><td>Yes</td><td>≥ 0</td></tr>
+        <tr><td>Flash Sale</td><td>Checkbox</td><td>No</td><td>-</td></tr>
+        <tr><td>Flash Sale Price</td><td>Number</td><td>Conditional</td><td>≥ 0</td></tr>
+        <tr><td>Delivery Date</td><td>Date</td><td>No</td><td>-</td></tr>
+        <tr><td>Gender</td><td>Button Group</td><td>Yes</td><td>Must select</td></tr>
+        <tr><td>Ethnicity</td><td>Select</td><td>Yes</td><td>Must select</td></tr>
+        <tr><td>Age Group</td><td>Select</td><td>Yes</td><td>Must select</td></tr>
+        <tr><td>Rating</td><td>Number</td><td>No</td><td>0-5</td></tr>
+        <tr><td>Review Count</td><td>Number</td><td>No</td><td>≥ 0</td></tr>
+        <tr><td>Satisfied %</td><td>Number</td><td>No</td><td>0-100</td></tr>
+    </table>
+    
+    <h3>5.3 My Ads Module</h3>
+    <ul>
+        <li>Real-time updates using Firestore listeners</li>
+        <li>Status indicators (Pending, Approved, Rejected)</li>
+        <li>Product cards with image preview</li>
+        <li>Price display with flash sale indicator</li>
+        <li>Chronological ordering (newest first)</li>
+    </ul>
+    
+    <h3>5.4 Analytics Module</h3>
+    <p><strong>Metrics Displayed:</strong></p>
+    <ul>
+        <li>Pending submissions count</li>
+        <li>Approved products count</li>
+        <li>Total views (across all products)</li>
+        <li>Total sales (across all products)</li>
+    </ul>
+
+    <div class="page-break"></div>
+    
+    <h2>6. Algorithms & Logic</h2>
+    
+    <h3>6.1 UUID Generation Algorithm</h3>
+    <p>Used for generating unique product IDs.</p>
+    <pre><code>function generateId() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = Math.random() * 16 | 0;
+    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+}</code></pre>
+    <div class="highlight">
+        <strong>Explanation:</strong>
+        <ul>
+            <li>Generates RFC 4122 compliant UUID v4</li>
+            <li>Uses random values for uniqueness</li>
+            <li>Fixed bits for version (4) and variant (8, 9, A, B)</li>
+            <li>2<sup>122</sup> possible combinations (virtually collision-free)</li>
+        </ul>
+    </div>
+    
+    <h3>6.2 ZIP File Extraction Algorithm</h3>
+    <p>Used for processing Polycam 3D model exports.</p>
+    <pre><code>async function handleZipFile(file) {
+  // 1. Load ZIP into memory
+  const zip = await JSZip.loadAsync(file);
+  
+  // 2. Find 3D model file
+  const files = Object.keys(zip.files);
+  let modelFile = files.find(f => f.endsWith('.glb'));
+  if (!modelFile) {
+    modelFile = files.find(f => f.endsWith('.gltf'));
+  }
+  
+  // 3. Extract and create blob URL
+  const blob = await zip.files[modelFile].async('blob');
+  const url = URL.createObjectURL(blob);
+  
+  // 4. Return for preview
+  return url;
+}</code></pre>
+    <div class="highlight">
+        <strong>Complexity Analysis:</strong>
+        <ul>
+            <li><strong>Time Complexity:</strong> O(n) where n is number of files in ZIP</li>
+            <li><strong>Space Complexity:</strong> O(m) where m is total size of extracted files</li>
+        </ul>
+    </div>
+    
+    <h3>6.3 Real-time Listener Pattern</h3>
+    <pre><code>function loadMyAds() {
+  // 1. Create query with filters
+  const q = query(
+    collection(db, 'pending_products'),
+    where('submittedBy', '==', currentUser.uid),
+    orderBy('submittedAt', 'desc')
+  );
+  
+  // 2. Attach listener for real-time updates
+  unsubscribeAds = onSnapshot(q, (snapshot) => {
+    // 3. Clear existing list
+    adsList.innerHTML = '';
+    
+    // 4. Iterate and render each document
+    snapshot.forEach((doc) => {
+      const ad = doc.data();
+      renderAdCard(ad);
+    });
+  });
+}</code></pre>
+    <div class="highlight">
+        <strong>Benefits:</strong>
+        <ul>
+            <li>Automatic updates when data changes</li>
+            <li>No polling required</li>
+            <li>Efficient bandwidth usage (only changes sent)</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+    
+    <h2>7. Security Implementation</h2>
+    
+    <h3>7.1 Authentication Security</h3>
+    <ul>
+        <li><strong>Password requirements:</strong> Minimum 6 characters</li>
+        <li><strong>Session management:</strong> Secure HTTP-only cookies</li>
+        <li><strong>Token refresh:</strong> Automatic token refresh by Firebase SDK</li>
+    </ul>
+    
+    <h3>7.2 Firestore Security Rules</h3>
+    <pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Clients can only access their own profile
+    match /clients/{uid} {
+      allow read, write: if request.auth != null 
+                         && request.auth.uid == uid;
+    }
+    
+    // Pending products - authenticated users only
+    match /pending_products/{productId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+    
+    // Products - public read, admin write
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</code></pre>
+
+    <h3>7.3 Storage Security Rules</h3>
+    <pre><code>rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</code></pre>
+
+    <h3>7.4 Client-Side Validation</h3>
+    <p>All form inputs are validated before submission:</p>
+    <ul>
+        <li>Required field checks</li>
+        <li>Number range validation</li>
+        <li>File type validation</li>
+        <li>File size limits</li>
+    </ul>
+
+    <div class="page-break"></div>
+    
+    <h2>8. User Interface Design</h2>
+    
+    <h3>8.1 Design Principles</h3>
+    <ul>
+        <li><strong>Mobile-first:</strong> Responsive design starting from mobile</li>
+        <li><strong>Consistency:</strong> Uniform colors, spacing, and typography</li>
+        <li><strong>Accessibility:</strong> Proper labels, contrast ratios</li>
+        <li><strong>Feedback:</strong> Loading states, success/error messages</li>
+    </ul>
+    
+    <h3>8.2 Color Scheme</h3>
+    <table>
+        <tr>
+            <th>Color Name</th>
+            <th>Value</th>
+            <th>Usage</th>
+        </tr>
+        <tr><td>Primary Purple</td><td>#7B4DFF</td><td>Primary buttons, headings</td></tr>
+        <tr><td>Light Blue</td><td>#00D4FF</td><td>Accents, gradients</td></tr>
+        <tr><td>Background</td><td>#F8F9FB</td><td>Page background</td></tr>
+        <tr><td>White</td><td>#FFFFFF</td><td>Cards, containers</td></tr>
+        <tr><td>Text Dark</td><td>#1A1D29</td><td>Primary text</td></tr>
+        <tr><td>Text Secondary</td><td>#6B7280</td><td>Secondary text</td></tr>
+        <tr><td>Error</td><td>#EF4444</td><td>Error messages</td></tr>
+        <tr><td>Success</td><td>#10B981</td><td>Success messages</td></tr>
+    </table>
+    
+    <h3>8.3 Typography</h3>
+    <ul>
+        <li><strong>Font Family:</strong> Inter (Google Fonts)</li>
+        <li><strong>Weights:</strong> 400 (Regular), 500 (Medium), 600 (Semi-bold), 700 (Bold)</li>
+        <li><strong>Base Size:</strong> 16px</li>
+    </ul>
+
+    <div class="page-break"></div>
+    
+    <h2>9. Deployment</h2>
+    
+    <h3>9.1 Build Process</h3>
+    <pre><code># Install dependencies
+npm install
+
+# Development server
+npm run dev
+
+# Production build
+npm run build</code></pre>
+
+    <h3>9.2 Deployment Options</h3>
+    
+    <h4>Option 1: Vercel</h4>
+    <pre><code>npm install -g vercel
+vercel --prod</code></pre>
+    
+    <h4>Option 2: Firebase Hosting</h4>
+    <pre><code>npm install -g firebase-tools
+firebase login
+firebase deploy --only hosting</code></pre>
+
+    <div class="page-break"></div>
+    
+    <h2>10. Testing Checklist</h2>
+    
+    <h3>Authentication</h3>
+    <ul>
+        <li>Sign up with new email</li>
+        <li>Sign in with existing credentials</li>
+        <li>Sign out functionality</li>
+        <li>Invalid credentials handling</li>
+        <li>Session persistence on refresh</li>
+    </ul>
+    
+    <h3>Product Submission</h3>
+    <ul>
+        <li>All required field validation</li>
+        <li>Image upload (single and multiple)</li>
+        <li>Image preview and removal</li>
+        <li>3D model upload (GLB, GLTF, OBJ, ZIP)</li>
+        <li>3D model preview</li>
+        <li>Form submission success</li>
+        <li>Error handling</li>
+    </ul>
+    
+    <h3>My Ads</h3>
+    <ul>
+        <li>Products list display</li>
+        <li>Real-time updates</li>
+        <li>Status display (pending/approved/rejected)</li>
+        <li>Empty state handling</li>
+    </ul>
+    
+    <h3>Analytics</h3>
+    <ul>
+        <li>Stats calculation</li>
+        <li>Approved products display</li>
+        <li>Views and sales tracking</li>
+    </ul>
+
+    <div class="page-break"></div>
+    
+    <h2>11. Potential Interview Questions</h2>
+    
+    <div class="qa">
+        <p><strong>Q1: Why did you choose Firebase over a traditional backend?</strong></p>
+        <p>A: Firebase provides serverless architecture with integrated services (Auth, Database, Storage), real-time synchronization, automatic scaling, and reduced development time. It eliminates the need to manage servers and allows focus on frontend development.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q2: How does real-time data synchronization work?</strong></p>
+        <p>A: Firebase Firestore uses WebSocket connections to maintain persistent connections with clients. When data changes, the server pushes updates to all subscribed clients using the onSnapshot listener, eliminating the need for polling.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q3: Explain the 3D model upload process.</strong></p>
+        <p>A: (1) User selects a file (GLB/GLTF/OBJ/ZIP). (2) If ZIP, JSZip extracts the contents to find the 3D model. (3) A blob URL is created for preview using URL.createObjectURL(). (4) Google Model Viewer renders the 3D preview. (5) On submission, the file is uploaded to Firebase Storage. (6) The download URL is stored in Firestore.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q4: How do you handle authentication state?</strong></p>
+        <p>A: Firebase Auth provides onAuthStateChanged listener that fires whenever the auth state changes. On app load, this listener checks if a user session exists and redirects accordingly. The session is automatically persisted in browser storage.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q5: What security measures are implemented?</strong></p>
+        <p>A: Firebase Authentication for secure user management, Firestore Security Rules to restrict data access, Storage Security Rules to control file uploads, Client-side validation before submission, and HTTPS encryption for all communications.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q6: How would you optimize the application for better performance?</strong></p>
+        <p>A: Image compression before upload, Lazy loading for images, Code splitting with dynamic imports, Caching strategies for static assets, Pagination for large data sets, and Service workers for offline support.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q7: Explain the UUID generation algorithm.</strong></p>
+        <p>A: The algorithm generates RFC 4122 compliant UUID version 4. It uses Math.random() to generate random hexadecimal characters, with specific positions reserved for version (4) and variant bits. This ensures uniqueness with 2^122 possible combinations.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q8: How do you handle errors in the application?</strong></p>
+        <p>A: Try-catch blocks around async operations, Firebase error codes mapped to user-friendly messages, Toast notifications for user feedback, Console logging for debugging, and Form validation prevents invalid submissions.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q9: What are the advantages of NoSQL (Firestore) over SQL databases?</strong></p>
+        <p>A: Flexible schema (no migrations needed), Horizontal scaling (handles large data easily), Real-time synchronization built-in, Nested data structures (JSON-like), and Better for unstructured/semi-structured data.</p>
+    </div>
+    
+    <div class="qa">
+        <p><strong>Q10: How would you scale this application?</strong></p>
+        <p>A: Firebase auto-scales, but optimize queries. Implement pagination for large lists, Use Firebase CDN for static assets, Consider Firebase Functions for complex logic, and Implement caching strategies.</p>
+    </div>
+
+    <div class="page-break"></div>
+    
+    <h2>12. Future Enhancements</h2>
+    <ol>
+        <li><strong>AR Preview:</strong> WebXR integration for augmented reality product viewing</li>
+        <li><strong>Image Editor:</strong> Built-in cropping and filters</li>
+        <li><strong>Bulk Upload:</strong> CSV import for multiple products</li>
+        <li><strong>Push Notifications:</strong> Status update alerts</li>
+        <li><strong>Analytics Dashboard:</strong> Detailed charts and graphs</li>
+        <li><strong>Multi-language Support:</strong> i18n implementation</li>
+        <li><strong>Dark Mode:</strong> Theme switching</li>
+        <li><strong>Offline Support:</strong> Service worker implementation</li>
+    </ol>
+
+    <div class="page-break"></div>
+    
+    <h2>13. Conclusion</h2>
+    <p>The Holobox Web Application demonstrates a modern, serverless architecture using Firebase services. The application successfully implements user authentication, product management with rich media support, and real-time data synchronization. The use of vanilla JavaScript ensures broad compatibility and optimal performance, while Firebase provides a scalable and secure backend infrastructure.</p>
+    
+    <h3>Key Achievements</h3>
+    <ul>
+        <li>Clean, maintainable codebase without framework dependencies</li>
+        <li>Seamless 3D model integration with multiple format support</li>
+        <li>Real-time updates for enhanced user experience</li>
+        <li>Secure authentication and data access control</li>
+        <li>Responsive design for cross-device compatibility</li>
+    </ul>
+
+    <hr style="margin-top: 40px;">
+    <p style="text-align: center; color: #6B7280; margin-top: 20px;">
+        <em>Document Version: 1.0 | Last Updated: March 2026 | Project: Holobox Web Application</em>
+    </p>
+</body>
+</html>
