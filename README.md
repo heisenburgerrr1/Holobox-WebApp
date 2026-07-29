@@ -165,7 +165,6 @@ Drag and drop the `dist/` folder to Netlify.
 - Safari 13+
 - Edge 80+
 
-unity
 
 ## Notes
 
