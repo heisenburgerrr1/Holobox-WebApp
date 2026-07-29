@@ -165,6 +165,8 @@ Drag and drop the `dist/` folder to Netlify.
 - Safari 13+
 - Edge 80+
 
+unity
+
 ## Notes
 
 - The web app shares the same Firebase backend as the mobile app
